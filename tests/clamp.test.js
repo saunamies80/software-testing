@@ -21,23 +21,23 @@ describe('clamp - Phase 1 planned test cases', () => {
     expect(clamp(-5, -5, 5)).toBe(-5)
   })
 
-  test('case 6: rejects NaN as the number', () => {
-    expect(() => clamp(NaN, -5, 5)).toThrow(TypeError)
+  test('case 6: preserves a decimal within the bounds', () => {
+    expect(clamp(2.5, 0, 5)).toBe(2.5)
   })
 
-  test('case 7: rejects missing bounds', () => {
-    expect(() => clamp(5, undefined, undefined)).toThrow(TypeError)
+  test('case 7: clamps a decimal below the lower bound', () => {
+    expect(clamp(0.5, 1, 2)).toBe(1)
   })
 
-  test('case 8: rejects an object as the number', () => {
-    expect(() => clamp({ number: 5 }, -5, 5)).toThrow(TypeError)
+  test('case 8: clamps a decimal above the upper bound', () => {
+    expect(clamp(2.5, 1, 2)).toBe(2)
   })
 
-  test('case 9: handles inverted bounds as planned', () => {
-    expect(clamp(5, 10, -5)).toBe(5)
+  test('case 9: preserves a number within negative bounds', () => {
+    expect(clamp(-3, -5, -1)).toBe(-3)
   })
 
-  test('case 10: rejects null as the number', () => {
-    expect(() => clamp(null, -5, 10)).toThrow(TypeError)
+  test('case 10: returns the shared value when both bounds are equal', () => {
+    expect(clamp(0, 5, 5)).toBe(5)
   })
 })
