@@ -1,0 +1,39 @@
+User:
+You are testing a utility library used by an e-commerce store that sells food products. Write Jest unit tests (ES modules, import from '../src/add.js') for the function below.
+- Use the JSDoc comment as the test oracle: expected values must follow the documentation, not the current implementation.
+- Cover normal values, boundary values, missing inputs and invalid inputs.
+- Context: add is used to calculate the row totals and the total price of the shopping cart. Prices are in euros with two decimals.
+- Group the tests in describe blocks named by input category.
+
+Claude Opus 5.5:
+import createMathOperation from './.internal/createMathOperation.js'
+
+/**
+ * Adds two numbers.
+ *
+ * @since 3.4.0
+ * @category Math
+ * @param {number} augend The first number in an addition.
+ * @param {number} addend The second number in an addition.
+ * @returns {number} Returns the total.
+ * @example
+ *
+ * add(6, 4)
+ * // => 10
+ */
+const add = createMathOperation((augend, addend) => augend + addend, 0)
+
+export default add
+
+I wrote add.test.js: 32 tests in five describe blocks: documented example, normal values, boundary values, missing inputs and invalid inputs. Euro amounts are compared with toBeCloseTo(expected, 2), which means to the nearest cent. The JSDoc doesn't promise rounding, so 0.1 + 0.2 giving 0.30000000000000004 is still correct behaviour.
+
+createMathOperation.js wasn't in your message, so I ran the tests against lodash's original version as a stand-in. With that, 28 pass and 4 fail. Your course copy may have been changed, so run the tests against it too.
+
+What the failures show: if either argument is a string, lodash's createMathOperation turns both arguments into strings. So add('6', 4) returns '64', and add('1.99', '2.50') returns '1.992.50'. add('abc', 4) returns 'abc4' instead of NaN. All of this goes against @returns {number}. In the shop, this is a real risk: a price read from a form field or an API as a string would turn the cart total into text.
+
+Choices I made where the JSDoc says nothing:
+
+Missing arguments: I treat a missing argument as adding nothing. add() gives 0 (an empty cart), and add(6) gives 6. These tests pass with lodash, but I'd call them an assumption in your report, not something the documentation states.
+null and booleans: these tests only check that the function doesn't throw and returns a number.
+
+To run it, use the same ES module setup as for clamp: node --experimental-vm-modules node_modules/jest/bin/jest.js.
