@@ -12,6 +12,12 @@ Oracle: JSDoc (assumption 2); where the JSDoc is silent, JavaScript's Number() c
 | TN-06 negativeNumberReturnsSameNumber | A negative number is returned unchanged | `-1` | -1 | S2 |
 | TN-07 priceStringWithTwoDecimalsReturnsNumber | Price typed by a producer is converted | `'12.50'` | 12.5 | S3 |
 | TN-08 priceStringWithSurroundingSpacesReturnsNumber | Whitespace around a typed price is ignored | `'  12.50  '` | 12.5 | S3 |
+| TN-25 negativeZeroKeepsItsSign | -0 is returned unchanged, including the sign | `-0` | -0 | – |
+| TN-26 nanReturnsNaN | NaN is of type number and is returned as is | `NaN` | NaN | – |
+| TN-27 smallestPriceStringReturnsOneCent | Smallest price, one cent | `'0.01'` | 0.01 | S2, S3 |
+| TN-28 negativePriceStringReturnsNegativeNumber | Negative amount, e.g. a discount | `'-12.50'` | -12.5 | S2 |
+| TN-29 maxSafeIntegerReturnsSameNumber | Largest exact integer | `Number.MAX_SAFE_INTEGER` | 9007199254740991 | – |
+| TN-30 whitespaceOnlyStringReturnsZero | Only spaces is treated like an empty string (group decision) | `'   ' (spaces only)` | 0 | S3 |
 | TN-09 exponentStringReturnsNumber | Exponent form from spreadsheet exports | `'1e3'` | 1000 | S3 |
 | TN-10 binaryStringReturnsNumber | Binary string format | `'0b101'` | 5 | – |
 | TN-11 octalStringReturnsNumber | Octal string format | `'0o17'` | 15 | – |

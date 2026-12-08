@@ -2,7 +2,7 @@ import toNumber from '../src/toNumber.js'
 
 /*
  * Unit tests for toNumber (risk table: Must, used in Scenarios 1–3).
- * Test case IDs TN-01 ... TN-24 refer to the test design table in the report.
+ * Test case IDs TN-01 ... TN-30 refer to the test design table in the report.
  *
  * Test oracle (test plan, assumption 2): the JSDoc of toNumber.
  *   "Converts `value` to a number."  @param {*} value  @returns {number}
@@ -112,6 +112,74 @@ describe('toNumber – normal values', () => {
 
     // Assert
     expect(result).toBe(12.5)
+  })
+})
+
+describe('toNumber – boundary values', () => {
+  test('TN-25 negativeZeroKeepsItsSign', () => {
+    // Arrange
+    const input = -0
+
+    // Act
+    const result = toNumber(input)
+
+    // Assert
+    expect(result).toBe(-0)
+  })
+
+  test('TN-26 nanReturnsNaN', () => {
+    // Arrange
+    const input = NaN
+
+    // Act
+    const result = toNumber(input)
+
+    // Assert
+    expect(result).toBeNaN()
+  })
+
+  test('TN-27 smallestPriceStringReturnsOneCent', () => {
+    // Arrange
+    const input = '0.01'
+
+    // Act
+    const result = toNumber(input)
+
+    // Assert
+    expect(result).toBe(0.01)
+  })
+
+  test('TN-28 negativePriceStringReturnsNegativeNumber', () => {
+    // Arrange
+    const input = '-12.50'
+
+    // Act
+    const result = toNumber(input)
+
+    // Assert
+    expect(result).toBe(-12.5)
+  })
+
+  test('TN-29 maxSafeIntegerReturnsSameNumber', () => {
+    // Arrange
+    const input = Number.MAX_SAFE_INTEGER
+
+    // Act
+    const result = toNumber(input)
+
+    // Assert
+    expect(result).toBe(9007199254740991)
+  })
+
+  test('TN-30 whitespaceOnlyStringReturnsZero', () => {
+    // Arrange
+    const input = '   '
+
+    // Act
+    const result = toNumber(input)
+
+    // Assert
+    expect(result).toBe(0)
   })
 })
 
