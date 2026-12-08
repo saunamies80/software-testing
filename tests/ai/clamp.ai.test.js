@@ -100,3 +100,60 @@ describe('clamp – boundary values', () => {
     }
   })
 })
+
+// The JSDoc does not say what happens when arguments are missing.
+// The only documented guarantee is @returns {number}, so these tests
+// assert that contract and that a missing quantity is not turned into a
+// valid-looking cart quantity.
+describe('clamp – missing inputs', () => {
+  test('no arguments at all does not throw and returns a number', () => {
+    expect(() => clamp()).not.toThrow()
+    expect(typeof clamp()).toBe('number')
+  })
+
+  test('missing number returns NaN (nothing to clamp)', () => {
+    expect(clamp(undefined, MIN_QTY, MAX_QTY)).toBeNaN()
+  })
+
+  test('missing upper bound does not throw and returns a number', () => {
+    expect(() => clamp(5, MIN_QTY)).not.toThrow()
+    expect(typeof clamp(5, MIN_QTY)).toBe('number')
+  })
+
+  test('missing both bounds does not throw and returns a number', () => {
+    expect(() => clamp(5)).not.toThrow()
+    expect(typeof clamp(5)).toBe('number')
+  })
+})
+
+// The JSDoc types every parameter as {number}; behaviour for other types
+// is undocumented. These tests check the @returns {number} contract and
+// that an invalid quantity is not silently accepted as a valid one.
+describe('clamp – invalid inputs', () => {
+  test('NaN as number returns NaN', () => {
+    expect(clamp(NaN, MIN_QTY, MAX_QTY)).toBeNaN()
+  })
+
+  test('a non-numeric string as number returns NaN', () => {
+    expect(clamp('abc', MIN_QTY, MAX_QTY)).toBeNaN()
+  })
+
+  test('an object as number returns NaN', () => {
+    expect(clamp({}, MIN_QTY, MAX_QTY)).toBeNaN()
+  })
+
+  test('result type is number even for a numeric string input', () => {
+    expect(typeof clamp('5', MIN_QTY, MAX_QTY)).toBe('number')
+  })
+
+  test('NaN as a bound does not throw and returns a number', () => {
+    expect(() => clamp(5, NaN, MAX_QTY)).not.toThrow()
+    expect(typeof clamp(5, NaN, MAX_QTY)).toBe('number')
+    expect(typeof clamp(5, MIN_QTY, NaN)).toBe('number')
+  })
+
+  test('lower bound greater than upper bound does not throw and returns a number', () => {
+    expect(() => clamp(50, MAX_QTY, MIN_QTY)).not.toThrow()
+    expect(typeof clamp(50, MAX_QTY, MIN_QTY)).toBe('number')
+  })
+})

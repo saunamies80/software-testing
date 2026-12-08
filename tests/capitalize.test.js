@@ -12,17 +12,16 @@ import capitalize from '../src/capitalize.js'
  *   Example: capitalize('FRED') -> 'Fred'
  *
  * Product names and descriptions may contain Finnish characters (assumption 8).
- * Decisions made by the group where the JSDoc is silent or does not match
- * the store's needs:
- *   - CA-14: a leading space is skipped and the first letter is capitalized
- *     (' leipä' -> ' Leipä'). This follows the store requirement "the first
- *     word starts with an upper-case letter" rather than the JSDoc wording
- *     "first character".
+ * Decisions made by the group where the JSDoc is silent:
  *   - CA-17: null is treated as a missing value and gives ''.
  *   - CA-18: a number is converted to a string (language rule).
- * CA-19 and CA-20 document behaviour that matches the JSDoc but matters for
- * the store: only the first sentence is capitalized, and words after the
- * first are lower-cased even if they are proper nouns.
+ * CA-14, CA-19 and CA-20 document behaviour that matches the JSDoc but
+ * matters for the store: a leading space counts as the first character, so
+ * ' leipä' stays ' leipä' (the store's rule "the first word starts with an
+ * upper-case letter" is not met; reported as a gap between the documentation
+ * and the store's needs, not as a bug), only the first sentence is
+ * capitalized, and words after the first are lower-cased even if they are
+ * proper nouns.
  *
  * Naming follows the test plan: <scenario/condition><ExpectedResult>.
  * Each test follows the Arrange-Act-Assert pattern.
@@ -178,7 +177,7 @@ describe('capitalize – boundary values', () => {
     expect(result).toBe('1 kg perunoita')
   })
 
-  test('CA-14 leadingSpaceIsSkippedAndFirstLetterCapitalized', () => {
+  test('CA-14 leadingSpaceIsFirstCharacterSoNoLetterIsCapitalized', () => {
     // Arrange
     const input = ' leipä'
 
@@ -186,7 +185,7 @@ describe('capitalize – boundary values', () => {
     const result = capitalize(input)
 
     // Assert
-    expect(result).toBe(' Leipä')
+    expect(result).toBe(' leipä')
   })
 
   test('CA-19 onlyTheFirstSentenceIsCapitalized', () => {

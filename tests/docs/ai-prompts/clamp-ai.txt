@@ -5,7 +5,39 @@ You are testing a utility library used by an e-commerce store that sells food pr
 - Context: clamp is used to limit the quantity of a product in the shopping cart to the range 1–99.
 - Group the tests in describe blocks named by input category.
 
-Claude opus 5.5:
+/**
+ * Clamps `number` within the inclusive `lower` and `upper` bounds.
+ *
+ * @since 4.0.0
+ * @category Number
+ * @param {number} number The number to clamp.
+ * @param {number} lower The lower bound.
+ * @param {number} upper The upper bound.
+ * @returns {number} Returns the clamped number.
+ * @example
+ *
+ * clamp(-10, -5, 5)
+ * // => -5
+ *
+ * clamp(10, -5, 5)
+ * // => 5
+ */
+function clamp(number, lower, upper) {
+  number = +number
+  lower = +lower
+  upper = +upper
+  lower = lower === lower ? lower : 0
+  upper = upper === upper ? upper : 0
+  if (number === number) {
+    number = number >= upper ? number : upper
+    number = number <= lower ? number : lower
+  }
+  return number
+}
+
+export default clamp
+
+Claude Opus 5.5:
 I'll write the test file, then run it against the given implementation to see which tests pass and which fail.
 
 I wrote clamp.test.js: 30 tests in six describe blocks: documented examples, normal values, values outside the range, boundary values, missing inputs and invalid inputs. The tests use the 1–99 cart range. Against the implementation you gave, 18 pass and 12 fail. The failures are expected, because the code doesn't match its JSDoc.
@@ -20,3 +52,5 @@ Missing or invalid number (undefined, NaN, 'abc', {}): I expect NaN. There's not
 Missing or NaN bounds, and lower > upper: the documentation gives no expected value. These tests only check that the function doesn't throw and returns a number, as @returns {number} promises. I'd mention this in your report as a gap in the documentation.
 
 Setup: with ES modules, Jest needs "type": "module" in package.json. Run it with node --experimental-vm-modules node_modules/jest/bin/jest.js, and import describe, test and expect from @jest/globals, as the file already does.
+
+Note: the generated test file is stored unedited in tests/ai/clamp.ai.test.js. The only change is the import path ('../src/clamp.js' -> '../../src/clamp.js'), because the file is in tests/ai/ instead of tests/.
