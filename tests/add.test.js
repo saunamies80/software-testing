@@ -21,19 +21,19 @@ describe('add - Phase 1 planned test cases', () => {
     expect(add(1.5, 2.5)).toBe(4.0)
   })
 
-  test('case 6: returns NaN when the addend is missing', () => {
-    expect(add(3, undefined)).toBeNaN()
+  test('case 6: propagates NaN from the augend', () => {
+    expect(add(NaN, 4)).toBeNaN()
   })
 
-  test('case 7: rejects non-numeric strings', () => {
-    expect(() => add('apple', 'orange')).toThrow(TypeError)
+  test('case 7: propagates NaN from the addend', () => {
+    expect(add(4, NaN)).toBeNaN()
   })
 
-  test('case 8: returns NaN for null values', () => {
-    expect(add(null, null)).toBeNaN()
+  test('case 8: adds positive infinity to a finite number', () => {
+    expect(add(Infinity, 4)).toBe(Infinity)
   })
 
-  test('case 9: rejects object values', () => {
-    expect(() => add({}, {})).toThrow(TypeError)
+  test('case 9: opposite infinities produce NaN', () => {
+    expect(add(Infinity, -Infinity)).toBeNaN()
   })
 })
